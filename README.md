@@ -135,8 +135,8 @@ Store listing notes worth having ready:
 
 - The app stores family names, wishlists, and gift claims. Say that in the privacy policy.
 - There are no ads and no in-app purchases in this version.
-- iOS bundle id: `com.carlson.christmasfamily`
-- Android package: `com.carlson.christmasfamily`
+- iOS bundle id: `com.koiflame.christmasfamily`
+- Android package: `com.koiflame.christmasfamily`
 
 For the iPhone install from a production build, Apple will ask for TestFlight or App Store review. TestFlight is the faster way for the family to try a real install outside Expo Go.
 
