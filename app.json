@@ -10,10 +10,10 @@
     "backgroundColor": "#8E1B2C",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.carlson.christmasfamily"
+      "bundleIdentifier": "com.koiflame.christmasfamily"
     },
     "android": {
-      "package": "com.carlson.christmasfamily",
+      "package": "com.koiflame.christmasfamily",
       "adaptiveIcon": {
         "backgroundColor": "#8E1B2C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
