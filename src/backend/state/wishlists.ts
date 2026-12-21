@@ -21,16 +21,20 @@ import type { ItemInput } from '@/src/model/types';
 
 import { problem } from '@/src/backend/state/problem';
 import type { AppRuntime } from '@/src/backend/state/runtime';
+import { notePositiveUse } from '@/src/feedback/reviewStore';
 
 export function wishlistActions(runtime: AppRuntime) {
   const { mode, dbRef, commit, afterRemote, requireIds, refreshRemote, setError } = runtime;
   return {
     addItem: async (input: ItemInput) => {
-      if (mode === 'phone') return commit((draft) => addItemMut(draft, input));
-      return afterRemote(async () => {
-        const ids = requireIds();
-        await remoteAddItem(ids.groupId, ids.userId, input);
-      });
+      const saved = mode === 'phone'
+        ? commit((draft) => addItemMut(draft, input))
+        : await afterRemote(async () => {
+            const ids = requireIds();
+            await remoteAddItem(ids.groupId, ids.userId, input);
+          });
+      if (saved) void notePositiveUse('wish');
+      return saved;
     },
     updateItem: async (id: string, input: ItemInput) => {
       if (mode === 'phone') return commit((draft) => updateItemMut(draft, id, input));
