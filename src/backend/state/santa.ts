@@ -12,6 +12,7 @@ import type { EventInput } from '@/src/model/types';
 
 import { problem } from '@/src/backend/state/problem';
 import type { AppRuntime } from '@/src/backend/state/runtime';
+import { notePositiveUse } from '@/src/feedback/reviewStore';
 
 export function santaActions(runtime: AppRuntime) {
   const { mode, error, dbRef, prefsRef, setDb, setError, commit, refreshRemote, requireIds } = runtime;
@@ -72,18 +73,22 @@ export function santaActions(runtime: AppRuntime) {
       }
     },
     draw: async (eventId: string) => {
+      const finish = (result: { ok: boolean; reason?: string }) => {
+        if (result.ok) void notePositiveUse('draw');
+        return result;
+      };
       if (mode === 'phone') {
         let result: { ok: true } | { ok: false; reason: string } = { ok: false, reason: 'Not ready.' };
         const saved = commit((draft) => {
           result = runDraw(draft, eventId);
         });
         if (!saved) return { ok: false, reason: error ?? 'Could not draw names.' };
-        return result.ok ? { ok: true } : result;
+        return finish(result.ok ? { ok: true } : result);
       }
       try {
         const result = await remoteDraw(eventId);
         await refreshRemote();
-        return result.ok ? { ok: true } : result;
+        return finish(result.ok ? { ok: true } : result);
       } catch (drawError) {
         return { ok: false, reason: problem(drawError) };
       }
